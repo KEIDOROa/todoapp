@@ -62,3 +62,19 @@ func (t *Todo) SetCreatedAt(createdAt time.Time) error {
 	t.createdAt = createdAt
 	return nil
 }
+
+func (t *Todo) ID() uint64 {
+	return t.id
+}
+
+func (t *Todo) Content() string {
+	return t.content
+}
+
+func (t *Todo) Completed() bool {
+	return t.completed
+}
+
+func (t *Todo) CreatedAt() time.Time {
+	return t.createdAt
+}
