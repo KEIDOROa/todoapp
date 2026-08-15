@@ -28,6 +28,15 @@ func ReconstructTodo(id uint64, content string, completed bool, createdAt time.T
 	return todo, nil
 }
 
+// todoを新規作成
+func NewTodo(content string) (*Todo, error) {
+	todo := &Todo{}
+	if err := todo.SetContent(content); err != nil {
+		return nil, err
+	}
+	return todo, nil
+}
+
 func (t *Todo) SetID(id uint64) error {
 	if id < 1 {
 		return errors.New("id must be more than 0")
