@@ -32,10 +32,6 @@ func (uc *TodoUsecaseImpl) Todo(ctx context.Context, content string) (*todo.Todo
 		return nil, err
 	}
 	//作成したtodoをrepoに渡す
-	createdTodo, err := uc.todoRepo.Insert(ctx, todoDate)
-	if err != nil {
-		return nil, err
-	}
-	return createdTodo, nil
-
+	uc.todoRepo.Insert(ctx, todoDate)
+	return todoDate, nil
 }
